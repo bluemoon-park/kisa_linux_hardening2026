@@ -8,19 +8,26 @@ KISA 주요정보통신기반시설 기술적 취약점 분석·평가 기준을
 - **SUSE 계열**: SUSE Linux Enterprise Server (SLES) 12 / 15
 
 ## 파일 구성
-- [`kisa_linux_hardening.sh`](./kisa_linux_hardening.sh): 멀티 OS 통합 보안 진단 및 `yes/no` 대화형 조치 스크립트
+- [`kisa_linux_hardening.sh`](./kisa_linux_hardening.sh): 멀티 OS 통합 보안 진단 및 `yes/no` 대화형 조치 스크립트 (`+x` 실행 권한 포함)
 - [`docs/linux_hardening_script_plan.md`](./docs/linux_hardening_script_plan.md): 스크립트 설계 및 구현 계획서
 
-## 사용 방법
+## Linux 서버에서 바로 클론 및 실행하기
 
 ```bash
-chmod +x kisa_linux_hardening.sh
+# 0. (git 미설치 시 OS에 맞게 설치)
+#   Rocky/RHEL/CentOS: sudo dnf install -y git   (CentOS 7: sudo yum install -y git)
+#   Ubuntu:            sudo apt-get update && sudo apt-get install -y git
+#   SUSE SLES:         sudo zypper install -y git
 
-# 1. 전체 진단 후 취약 항목별 순차적 yes/no 조치 적용
-sudo bash kisa_linux_hardening.sh
+# 1. 저장소 클론 및 디렉터리 이동
+git clone https://github.com/bluemoon-park/kisa_linux_hardening2026.git
+cd kisa_linux_hardening2026
 
-# 2. 조치 없이 양호/취약 진단 리포트만 확인
-sudo bash kisa_linux_hardening.sh --check-only
+# 2. 전체 진단 후 취약 항목별 순차적 yes/no 조치 적용
+sudo ./kisa_linux_hardening.sh
+
+# 3. (선택) 조치 없이 양호/취약 진단 리포트만 확인
+sudo ./kisa_linux_hardening.sh --check-only
 ```
 
 ## 주요 안전장치
